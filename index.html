@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #05050a;
+            background: linear-gradient(135deg, #0f1026, #2d0b2e, #000000);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .tag {
+            background: linear-gradient(45deg, #00ffcc, #ff007f);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #00ffcc, #ff758c, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #d1d1d1;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.8rem;
+            color: #00ffcc;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #00ffcc;
+        }
+
+        .cyber-btn {
+            background: linear-gradient(45deg, #00ffcc, #0077ff);
+            color: #000;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.8);
+        }
+
+        .dashboard {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .feature-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 14px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .feature-title {
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .feature-val {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+
+        .message-box {
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px dashed rgba(0, 255, 204, 0.4);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #ccfff5;
+        }
+
+        .signature {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <!-- SCREEN 1 -->
+        <div id="screen1">
+            <div class="tag">FRIENDSHIP PORTAL ⚡</div>
+            <h1>Secret Wish Box</h1>
+            <p>Apna exact naam yahan type karo aur dekho tumhare liye kya message stored hai!</p>
+            
+            <div class="input-group">
+                <label>Enter Your Name:</label>
+                <input type="text" id="friendName" placeholder="Your name...">
+            </div>
+
+            <button class="cyber-btn" onclick="checkCustomWish()">Reveal Wish 🚀</button>
+        </div>
+
+        <!-- SCREEN 2 -->
+        <div id="screen2" class="dashboard">
+            <div class="tag">SPECIAL ACCESS GRANTED ✅</div>
+            <h1 id="greetingTitle">Happy Friendship Day!</h1>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-title">CONNECTION</div>
+                    <div class="feature-val" id="bondTag">Verified Vibe 🌟</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-title">STATUS</div>
+                    <div class="feature-val">Permanent 🤝</div>
+                </div>
+            </div>
+
+            <div class="message-box" id="customMessage">
+                <!-- Dynamic Wish will load here -->
+            </div>
+
+            <div class="signature">⚡ By: Shivank</div>
+        </div>
+    </div>
+
+    <script>
+        // 📝 Yahan aap apne alag-alag dosto ke naam aur unke liye special message set kar sakte ho!
+        // Naam hamesha chhote aksharon (lowercase) mein likhna.
+        const customWishes = {
+            "rahul": {
+                msg: "Bhai, tere sath kiye hue saare late-night plans aur bakchodi legendary hai. Hamesha aise hi bhai ban ke rehna! 🍻",
+                bond: "Partner in Crime ⚡"
+            },
+            "priya": {
+                msg: "Tumhari dosti bohot khaas hai. Hamesha aise hi hasti raho aur life me dher saari tarakki karo! Happy Friendship Day! 🌸",
+                bond: "Bestie ✨"
+            },
+            "aman": {
+                msg: "Chahe kitni bhi tnsn ho, tere sath baithne se saara stress gayab ho jata hai. Stay awesome legend! 🔥",
+                bond: "Ride or Die 🚀"
+            },
+            "sneha": {
+                msg: "Thank you hamesha support karne ke liye aur meri saari baatein sunne ke liye. You're a true friend! 🌟",
+                bond: "True Gem 💎"
+            }
+        };
+
+        function checkCustomWish() {
+            const rawInput = document.getElementById('friendName').value.trim();
+            const nameKey = rawInput.toLowerCase();
+            
+            if(rawInput === "") {
+                alert("Pehle apna naam toh daal bhai!");
+                return;
+            }
+
+            document.getElementById('greetingTitle').innerText = "Hey " + rawInput + "! 🎉";
+
+            // Check if this name exists in our custom list
+            if(customWishes[nameKey]) {
+                document.getElementById('customMessage').innerText = `"${customWishes[nameKey].msg}"`;
+                document.getElementById('bondTag').innerText = customWishes[nameKey].bond;
+            } else {
+                // Default message if name is not in the list
+                document.getElementById('customMessage').innerText = `"${rawInput}, chahe tu list me ho ya na ho, par apni dosti top tier wali hai. Happy Friendship Day! 🥂"`;
+                document.getElementById('bondTag').innerText = "VIP Friend 👑";
+            }
+
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('screen2').style.display = 'block';
+            
+            document.getElementById('mainCard').style.boxShadow = '0 0 40px rgba(0, 255, 204, 0.3)';
+            document.getElementById('mainCard').style.border = '1px solid #00ffcc';
+
+            for(let i=0; i<50; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 150 + 40;
+            const tx = Math.cos(angle) * distance + 'px';
+            const ty = Math.sin(angle) * distance + 'px';
+            
+            particle.style.setProperty('--tx', tx);
+            particle.style.setProperty('--ty', ty);
+            
+            const colors = ['#00ffcc', '#ff007f', '#ffd700', '#0077ff', '#ffffff'];
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.left = '50%';
+            particle.style.top = '40%';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
